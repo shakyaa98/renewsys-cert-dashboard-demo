@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Example Solar Certification & BIS BOM Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/brand.css">
+<link rel="stylesheet" href="/assets/login-cover.css">
+</head>
+<body>
+<main class="login">
+  <section class="login-brand el-sweep" aria-hidden="false">
+    <div class="brand-head">
+      <div class="brand-plate"><img src="/assets/rs-logo.png" alt="Example Solar" width="190" height="82"></div>
+      <div class="brand-dept">Sample data</div>
+    </div>
+    <div>
+      <h1>PV Module Certification &amp; BIS BOM Dashboard</h1>
+      <p>Approved BIS BOM combinations, IEC / UL / CSA status and BEE ratings for SolA (North) and SolB (West), across M10R and G12R product classes.</p>
+      <div class="brand-points"><span>Synced from SharePoint</span><span>Mon–Sat · 09:40 &amp; 13:40 IST</span><span>Ask Agent built in</span></div>
+    </div>
+    <div class="login-foot">For Example Solar employees only.</div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>Sign in</h2>
+      <p class="sub">Use your Example Solar account.</p>
+      <div id="alert" class="alert" role="alert"></div>
+
+      <button id="sso" class="btn btn-sso btn-block" type="button">
+        <svg class="ms-logo" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></svg>
+        Sign in with Microsoft (Example Solar SSO)
+      </button>
+      <p id="sso-hint" class="hint" hidden>SSO is being set up by IT. Use email sign-in below for now.</p>
+
+      <div id="alt-block">
+        <div class="divider">or use your Example Solar email</div>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="firstname.lastname@example.com" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+          <p class="hint">Use the personal password your dashboard admin gave you.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="signing" class="signing" role="status" aria-live="polite"><div class="brand-plate sm"><img src="/assets/rs-logo.png" alt="" width="150" height="65"></div><div class="spinner"></div><div>Signing you in…</div></div>
+<script src="/assets/login.js" defer></script>
+</body>
+</html>

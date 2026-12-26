@@ -1,0 +1,22 @@
+/* Sign-in log panel (reuses the Data source dialog frame) */
+.lg-modal{width:min(1040px,100%)}
+.lg-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 22px;border-bottom:1px solid var(--line-2);background:#FBFDFE}
+.lg-controls .spacer{flex:1}
+.lg-date{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.lg-date input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.lg-date input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-100)}
+.lg-body{padding:16px 22px 22px;display:flex;flex-direction:column;gap:12px;transition:opacity .15s}
+.lg-body.busy{opacity:.55}
+.lg-stats{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 32px}
+.lg-stats .bt-stat .v{font-size:20px;font-weight:600;line-height:1.1}
+.lg-stats .bt-stat .l{font-size:11px;color:var(--muted)}
+.lg-range{margin-left:auto;text-align:right;font-weight:600;font-size:13px}
+.lg-range span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.lg-h{margin:6px 0 0;font-size:14px}
+.lg-body td .spec{display:block}
+@media (max-width:640px){
+  .topbar .hbtn.lg-btn{display:inline-flex}
+  .lg-controls{padding:12px 16px}
+  .lg-body{padding:14px 16px 18px}
+  .lg-range{margin-left:0;text-align:left;width:100%}
+}

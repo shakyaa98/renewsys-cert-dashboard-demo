@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { readXlsx } from '../lib/xlsx.js';
+import { parseWorkbook } from '../lib/parse.js';
+const book = readXlsx(readFileSync(process.argv[2]));
+console.log(book.sheets.map(s => `${s.name} ${s.grid.length}x${s.grid[0]?.length}`));
+const d = parseWorkbook(book);
+console.log('sheetsUsed', d.sheetsUsed, 'plants', d.plants, 'classes', d.productClasses);
+console.log('BOMs', d.boms.length, d.boms.map(b => `${b.id}`).join(', '));
+const b = d.boms[0];
+console.log(JSON.stringify(b.cell), '\n');
+for (const [k, c] of Object.entries(b.components)) console.log(k.padEnd(13), '| maker:', c.maker, '| spec:', c.spec.slice(0,90), '| alts:', c.alternates.length, c.summary||'', c.thickness||'');
+console.log('\nBOM 22 (M10R):'); for (const [k, c] of Object.entries(d.boms[21].components)) console.log(k.padEnd(13), '| maker:', c.maker, '| spec:', c.spec.slice(0,80), '| alts:', c.alternates.join(' ; ').slice(0,120));
+console.log('\ncells', d.cells.map(c => `${c.supplier}|${c.model}|${c.productClass}|${c.sheetCount}/${c.bomCount}|${JSON.stringify(c.byPlant)}`));
+console.log('\ncert cols', d.certifications.columns.map(c=>c.key), 'scope', d.certifications.scopeColumns.map(c=>c.productClass), d.certifications.models);
+for (const r of d.certifications.rows) console.log(r.category.padEnd(7), r.standard.padEnd(32), Object.entries(r.status).map(([k,s])=>`${k}:${s.state}${s.note?'('+s.note+')':''}`).join('  '));
+console.log('\nBEE', d.bee.title, d.bee.validTill, d.bee.ratings.length, d.bee.ratings.slice(0,2), d.bee.ratings.at(-1));
+console.log('\nwarnings', d.warnings, 'unmapped', d.unmappedBomRows);

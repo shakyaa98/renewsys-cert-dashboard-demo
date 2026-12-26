@@ -1,0 +1,19 @@
+/* View protection for non-admins (see protect.js) */
+.pv-wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background-repeat:repeat;background-position:0 0}
+body.pv-on{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.pv-on input,body.pv-on textarea,body.pv-on [contenteditable="true"]{-webkit-user-select:text;user-select:text}
+.pv-toast{position:fixed;left:50%;bottom:28px;z-index:2147483001;transform:translate(-50%,20px);max-width:min(520px,calc(100% - 32px));padding:10px 16px;border-radius:10px;background:#0B1F2A;color:#fff;font-size:13px;line-height:1.4;box-shadow:0 10px 28px rgba(11,31,42,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.pv-toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{
+  body.pv-on > *{display:none !important}
+  body.pv-on::before{content:"Printing is turned off for this dashboard. Ask an admin if you need a copy.";display:block;padding:48px;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:#0F2233}
+}
+@media (prefers-reduced-motion:reduce){.pv-toast{transition:none}}
+/* screenshot shield: a solid cover (not a blur) so a capture shows nothing of the data */
+.pv-shield{position:fixed;inset:0;z-index:2147482990;display:none;align-items:center;justify-content:center;padding:24px;background:#EEF4F8}
+.pv-shield.on{display:flex}
+.pv-shield .pv-card{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:440px;text-align:center;color:var(--ink,#0F2233)}
+.pv-shield .pv-card svg{width:44px;height:44px;color:var(--brand-700,#0077B3)}
+.pv-shield .pv-card b{font-size:18px}
+.pv-shield .pv-card span{font-size:14px;line-height:1.5;color:var(--muted,#5B6E7D)}
+body.pv-shielded .agent-fab,body.pv-shielded .agent-panel{visibility:hidden}

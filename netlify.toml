@@ -1,0 +1,25 @@
+# Example Solar PV Module Certification & BIS BOM Dashboard — Netlify configuration
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "echo 'Static site + functions: no build step needed'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Clean URL for the dashboard page (matches the previous Vercel cleanUrls behaviour)
+[[redirects]]
+  from = "/dashboard"
+  to = "/dashboard.html"
+  status = 200
+
+# Security headers for static pages (function responses set the same headers in code)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

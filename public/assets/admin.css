@@ -1,0 +1,36 @@
+/* Admin card and the user-passwords dialog (reuses the Data source dialog frame) */
+.admin-card{display:flex;align-items:center;gap:12px;width:calc(100% - 40px);max-width:1640px;margin:20px auto 0;padding:12px 16px;border:1px solid var(--brand-100);border-radius:12px;background:var(--brand-50);font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.admin-card:hover{border-color:var(--brand-200);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--brand-100)}
+.admin-card .ac-ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#fff;color:var(--brand-800);border:1px solid var(--brand-100)}
+.admin-card .ac-ico svg{width:17px;height:17px}
+.admin-card .ac-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.admin-card .ac-t b{font-size:14px}
+.admin-card .ac-t span{font-size:12px;color:var(--muted)}
+.admin-card .ac-go{flex:none;font-size:13px;font-weight:600;color:var(--brand-800)}
+.ad-modal{width:min(1000px,100%)}
+.ad-body{padding:16px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.ad-tools{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.ad-tools .spacer{flex:1}
+.ad-tbl td{vertical-align:middle}
+.ad-tbl td .spec{display:block}
+.ad-tbl tr.conf td{background:var(--warn-bg)}
+.ad-pw{display:inline-block;min-width:96px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ad-pw.masked{color:var(--muted);letter-spacing:.12em}
+.ad-icon{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 4px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink-2);cursor:pointer;vertical-align:middle}
+.ad-icon:hover{border-color:var(--brand-200);color:var(--brand-800)}
+.ad-icon svg{width:15px;height:15px}
+.ad-copy{min-width:62px}
+.ad-q{font-size:12px;color:var(--warn-ink);margin-right:6px}
+.ad-danger{color:var(--crit-ink);border-color:#F2C4C1}
+.ad-danger:hover{background:var(--crit-bg)}
+.ad-note{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.ds-msg.info{background:var(--brand-50);color:var(--brand-800)}
+@media (max-width:640px){
+  .admin-card{width:calc(100% - 24px);margin-top:12px}
+  .admin-card .ac-t span{display:none}
+  .ad-body{padding:14px 16px 18px}
+}
+.ad-tbl td:nth-child(2){white-space:nowrap}
+.ad-tbl td:nth-child(4){width:1%}
+.ad-tbl tr.conf td:nth-child(4){white-space:normal;min-width:220px}
+.ad-tbl tr.conf .ad-q{display:block;margin:0 0 4px}
